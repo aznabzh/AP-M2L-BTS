@@ -24,7 +24,7 @@ Exemples possibles :
 - WampServer
 - Laragon
 
-Le projet utilise actuellement ces parametres de connexion dans [modele/dao/param.php](<C:/Users/coren/OneDrive - LYCEE POLYVALENT GUSTAVE EIFFEL/AP 3.1 test/AP 3.1 - Site dynamique/m2l/modele/dao/param.php>) :
+Le projet utilise actuellement ces parametres de connexion dans `modele/dao/param.php` :
 
 - hote : `localhost`
 - base : `m2l`
@@ -49,13 +49,13 @@ Ensuite verifier que le projet est bien accessible depuis une URL du type :
 
 Le script SQL a utiliser est :
 
-- [sql/m2l_partie_b.sql](<C:/Users/coren/OneDrive - LYCEE POLYVALENT GUSTAVE EIFFEL/AP 3.1 test/AP 3.1 - Site dynamique/m2l/sql/m2l_partie_b.sql>)
+- `bdd/m2l_partie_b.sql`
 
 ### Methode 1 - via phpMyAdmin
 
 1. Ouvrir `http://localhost/phpmyadmin`
 2. Aller dans l'onglet `Importer`
-3. Choisir le fichier `sql/m2l_partie_b.sql`
+3. Choisir le fichier `bdd/m2l_partie_b.sql`
 4. Lancer l'import
 
 ### Methode 2 - via ligne de commande
@@ -63,13 +63,13 @@ Le script SQL a utiliser est :
 Dans PowerShell :
 
 ```powershell
-mysql -u root < sql\m2l_partie_b.sql
+mysql -u root < bdd\m2l_partie_b.sql
 ```
 
 Si un mot de passe existe :
 
 ```powershell
-mysql -u root -p < sql\m2l_partie_b.sql
+mysql -u root -p < bdd\m2l_partie_b.sql
 ```
 
 ## 4. Verifier la configuration PHP / MySQL
@@ -82,7 +82,7 @@ Avant de lancer les tests web, verifier :
 
 Si une erreur de connexion apparait :
 
-1. ouvrir [modele/dao/param.php](<C:/Users/coren/OneDrive - LYCEE POLYVALENT GUSTAVE EIFFEL/AP 3.1 test/AP 3.1 - Site dynamique/m2l/modele/dao/param.php>)
+1. ouvrir `modele/dao/param.php`
 2. verifier `user`, `pass` et `dsn`
 3. verifier que la base `m2l` existe bien
 
@@ -285,7 +285,7 @@ Verifier que le serveur a le droit d'ecrire dans ce dossier.
 Le PDF ne doit pas etre ouvert directement depuis le dossier.
 Il doit etre consulte via :
 
-- [telechargerBulletin.php](<C:/Users/coren/OneDrive - LYCEE POLYVALENT GUSTAVE EIFFEL/AP 3.1 test/AP 3.1 - Site dynamique/m2l/telechargerBulletin.php>)
+- [telechargerBulletin.php](telechargerBulletin.php)
 
 Cela permet de controler les droits.
 
@@ -348,5 +348,5 @@ Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 ```
 
 ```powershell
-mysql -u root < sql\m2l_partie_b.sql
+mysql -u root < bdd\m2l_partie_b.sql
 ```
