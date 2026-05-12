@@ -1,0 +1,46 @@
+services:
+  web:
+    build: .
+    container_name: m2l-web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: m2l
+      DB_USER: root
+      DB_PASS: root
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    container_name: m2l-db
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: m2l
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./bdd/m2l_partie_b.sql:/docker-entrypoint-initdb.d/01-m2l.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5.2-apache
+    container_name: m2l-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+    name: m2l_mysql8_data

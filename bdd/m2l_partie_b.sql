@@ -13,13 +13,13 @@ CREATE TABLE structure_rattachement (
     nom VARCHAR(120) NOT NULL,
     ville VARCHAR(100) DEFAULT '',
     actif TINYINT(1) NOT NULL DEFAULT 1
-);
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE fonction (
     id INT AUTO_INCREMENT PRIMARY KEY,
     libelle VARCHAR(100) NOT NULL UNIQUE,
     description VARCHAR(255) DEFAULT ''
-);
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE intervenant (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -40,7 +40,7 @@ CREATE TABLE intervenant (
         FOREIGN KEY (fonction_id) REFERENCES fonction(id),
     CONSTRAINT fk_intervenant_structure
         FOREIGN KEY (structure_id) REFERENCES structure_rattachement(id)
-);
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE contrat (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -53,7 +53,7 @@ CREATE TABLE contrat (
     commentaire VARCHAR(255) DEFAULT '',
     CONSTRAINT fk_contrat_intervenant
         FOREIGN KEY (intervenant_id) REFERENCES intervenant(id)
-);
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE bulletin_paie (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -66,7 +66,7 @@ CREATE TABLE bulletin_paie (
     UNIQUE KEY uk_bulletin_periode (contrat_id, mois, annee),
     CONSTRAINT fk_bulletin_contrat
         FOREIGN KEY (contrat_id) REFERENCES contrat(id)
-);
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO structure_rattachement (type_structure, nom, ville) VALUES
 ('m2l', 'Maison des Ligues de Lorraine', 'Nancy'),
