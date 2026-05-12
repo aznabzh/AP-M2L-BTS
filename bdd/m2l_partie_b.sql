@@ -83,19 +83,19 @@ INSERT INTO intervenant (
     login, mot_de_passe, fonction_id, structure_id, date_arrivee, actif
 ) VALUES
 (
-    'Durand', 'Camille', 'camille.durand@m2l.local', '0300000001', '13 rue de la M2L, Nancy',
+    'Durand', 'Camille', 'camille.durand@m2l.fr', '0300000001', '13 rue de la M2L, Nancy',
     'salarie', 'responsable_rh', 'rh.m2l',
     '$2y$10$/DJv53wXWL.S6def2ca11uhRZokkMEGOBL/ke1vRnmoiPjnM2J49K',
     1, 1, '2024-09-01', 1
 ),
 (
-    'Dupont', 'Alex', 'alex.dupont@m2l.local', '0300000002', '4 avenue des Sports, Metz',
+    'Dupont', 'Alex', 'alex.dupont@m2l.fr', '0300000002', '4 avenue des Sports, Metz',
     'salarie', 'salarie', 'salarie.dupont',
     '$2y$10$5PyNTyLEGPgChKxUmUvpvODcKoFC//qmMaJiNC1etWZ7GBpkgMike',
     2, 2, '2025-01-10', 1
 ),
 (
-    'Martin', 'Julie', 'julie.martin@m2l.local', '0300000003', '8 rue du Stade, Nancy',
+    'Martin', 'Julie', 'julie.martin@m2l.fr', '0300000003', '8 rue du Stade, Nancy',
     'benevole', 'benevole', 'benevole.martin',
     '$2y$10$5PyNTyLEGPgChKxUmUvpvODcKoFC//qmMaJiNC1etWZ7GBpkgMike',
     3, 3, '2025-02-15', 1

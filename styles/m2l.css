@@ -189,6 +189,27 @@ a.anchor {
     visibility: hidden;
 }
 
+.navRh{
+	text-align: center;
+	margin-bottom: 20px;
+	padding: 12px;
+	background-color: white;
+	border: 1px solid #cbd6e2;
+}
+
+.navRh a{
+	display: inline-block;
+	margin: 0 15px;
+	color: #0f5ea8;
+	font-weight: bold;
+	text-decoration: none;
+	font-size: 16px;
+}
+
+.navRh a:hover{
+	text-decoration: underline;
+}
+
 .sidenav{
 	position: fixed;
  	top: 200px;

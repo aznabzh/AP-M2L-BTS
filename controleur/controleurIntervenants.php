@@ -27,7 +27,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $bulletinDao
         );
     } catch (Throwable $exception) {
-        FlashMessage::set('error', $exception->getMessage());
+        FlashMessage::set('error', messageErreurAmicale($exception));
         redirigerVersIntervenants();
     }
 }
@@ -41,10 +41,6 @@ if ($estRh) {
     $employes = $intervenantDao->findEmployes();
     $contrats = $contratDao->findAll();
     $bulletins = $bulletinDao->findAll();
-
-    $fonctionEdition = chargerFonctionEdition($fonctionDao);
-    $intervenantEdition = chargerIntervenantEdition($intervenantDao);
-    $contratEdition = chargerContratEdition($contratDao);
 } else {
     $intervenantPersonnel = $intervenantDao->findById((int) Auth::idIntervenant());
     if (!$intervenantPersonnel instanceof Intervenant) {
@@ -395,56 +391,9 @@ function determinerMotDePasse(
     return password_hash($motDePasseSaisi, PASSWORD_DEFAULT);
 }
 
-function chargerFonctionEdition(FonctionDao $fonctionDao): ?Fonction
-{
-    $edition = (string) ($_GET['edition'] ?? '');
-    $id = lireEntierGet('id');
-
-    if ($edition !== 'fonction' || $id === null) {
-        return null;
-    }
-
-    return $fonctionDao->findById($id);
-}
-
-function chargerIntervenantEdition(IntervenantDao $intervenantDao): ?Intervenant
-{
-    $edition = (string) ($_GET['edition'] ?? '');
-    $id = lireEntierGet('id');
-
-    if ($edition !== 'intervenant' || $id === null) {
-        return null;
-    }
-
-    return $intervenantDao->findById($id);
-}
-
-function chargerContratEdition(ContratDao $contratDao): ?Contrat
-{
-    $edition = (string) ($_GET['edition'] ?? '');
-    $id = lireEntierGet('id');
-
-    if ($edition !== 'contrat' || $id === null) {
-        return null;
-    }
-
-    return $contratDao->findById($id);
-}
-
 function lireEntierPost(string $cle): ?int
 {
     $valeur = $_POST[$cle] ?? null;
-    if ($valeur === null || $valeur === '') {
-        return null;
-    }
-
-    $entier = filter_var($valeur, FILTER_VALIDATE_INT);
-    return $entier === false ? null : (int) $entier;
-}
-
-function lireEntierGet(string $cle): ?int
-{
-    $valeur = $_GET[$cle] ?? null;
     if ($valeur === null || $valeur === '') {
         return null;
     }
@@ -457,4 +406,23 @@ function redirigerVersIntervenants(): void
 {
     header('Location: index.php?m2lMP=intervenants');
     exit;
+}
+
+function messageErreurAmicale(Throwable $exception): string
+{
+    if ($exception instanceof PDOException) {
+        $sqlState = $exception->errorInfo[0] ?? '';
+
+        if (in_array($sqlState, ['23000', '23505'], true)) {
+            return 'Impossible deffectuer cette action car cet element est deja utilise ou existe deja.';
+        }
+
+        if ($sqlState === 'HY000') {
+            return 'Impossible de se connecter a la base de donnees. Verifiez que MySQL est demarre.';
+        }
+
+        return 'Une erreur est survenue lors de l enregistrement. Veuillez reessayer.';
+    }
+
+    return $exception->getMessage();
 }
