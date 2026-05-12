@@ -19,8 +19,14 @@ $m2lMP->ajouterComposant($m2lMP->creerItemLien("services", "Services"));
 $m2lMP->ajouterComposant($m2lMP->creerItemLien("locaux", "Locaux"));
 $m2lMP->ajouterComposant($m2lMP->creerItemLien("ligues", "Ligues"));
 
-
-$m2lMP->ajouterComposant($m2lMP->creerItemLien("connexion", "Se connecter"));
+if(Auth::estConnecte()){
+	$libelleEspace = Auth::estRh() ? "Gestion RH" : "Mon espace";
+	$m2lMP->ajouterComposant($m2lMP->creerItemLien("intervenants", $libelleEspace));
+	$m2lMP->ajouterComposant($m2lMP->creerItemLien("deconnexion", "Se deconnecter"));
+}
+else{
+	$m2lMP->ajouterComposant($m2lMP->creerItemLien("connexion", "Se connecter"));
+}
 
 
 $menuPrincipalM2L = $m2lMP->creerMenu($_SESSION['m2lMP'],'m2lMP');

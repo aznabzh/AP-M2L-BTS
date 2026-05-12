@@ -3,6 +3,6 @@
 
 class Param {
 	public static $user = 'root';
-	public static $pass = '';
+	public static $pass = 'root';
 	public static $dsn = 'mysql:host=localhost;dbname=m2l;charset=utf8';
 }

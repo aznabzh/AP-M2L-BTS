@@ -332,3 +332,149 @@ a.anchor {
 	font-weight: bold;
 	color: red;
 }
+
+.connexion .ligne label.succes{
+	color: green;
+}
+
+.pageIntervenants{
+	padding: 230px 0 60px 0;
+	font-size: 16px;
+}
+
+.blocIntervenants{
+	width: 92%;
+	margin: 0 auto;
+}
+
+.titrePage{
+	font-size: 32px;
+	font-weight: bold;
+	color: #0f3e75;
+	text-align: center;
+}
+
+.sousTitrePage{
+	text-align: center;
+	margin: 15px 0 25px 0;
+}
+
+.messageGlobal{
+	margin: 0 auto 20px auto;
+	padding: 12px 16px;
+	width: 80%;
+	text-align: center;
+	font-weight: bold;
+	border: 1px solid #0f3e75;
+	background-color: #e8f4ff;
+}
+
+.messageGlobal.success{
+	background-color: #e8f8e8;
+	border-color: #2f7c2f;
+}
+
+.messageGlobal.error{
+	background-color: #ffeaea;
+	border-color: #c63535;
+}
+
+.sectionBloc{
+	background-color: white;
+	border: 1px solid #cbd6e2;
+	margin-bottom: 25px;
+	padding: 20px;
+}
+
+.sectionBloc h2{
+	color: #0f3e75;
+	margin-bottom: 15px;
+}
+
+.grilleRh{
+	display: grid;
+	grid-template-columns: 1.5fr 1fr;
+	gap: 20px;
+}
+
+.tableSimple{
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.tableSimple th,
+.tableSimple td{
+	border: 1px solid #cdd7e2;
+	padding: 10px;
+	font-size: 15px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.tableSimple thead{
+	background-color: #d9edf9;
+}
+
+.actionsCellule a,
+.actionsCellule form{
+	display: inline-block;
+	margin-right: 8px;
+	margin-bottom: 4px;
+}
+
+.actionsCellule button,
+.formBloc button{
+	background-color: #0f5ea8;
+	color: white;
+	border: none;
+	padding: 8px 12px;
+	cursor: pointer;
+}
+
+.formBloc{
+	border: 1px solid #cdd7e2;
+	background-color: #f7fbff;
+	padding: 18px;
+}
+
+.formBloc h3{
+	margin-bottom: 15px;
+	color: #0f3e75;
+}
+
+.formBloc label{
+	display: block;
+	font-weight: bold;
+	margin-bottom: 12px;
+}
+
+.formBloc input,
+.formBloc select,
+.formBloc textarea{
+	display: block;
+	width: 100%;
+	margin-top: 6px;
+	padding: 8px;
+	box-sizing: border-box;
+}
+
+.checkboxLigne input{
+	display: inline-block;
+	width: auto;
+	margin-right: 8px;
+}
+
+@media screen and (max-width: 900px){
+	.grilleRh{
+		grid-template-columns: 1fr;
+	}
+
+	.pageIntervenants{
+		padding-top: 250px;
+	}
+
+	.tableSimple{
+		display: block;
+		overflow-x: auto;
+	}
+}

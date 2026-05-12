@@ -1,32 +1,34 @@
 <?php
-include_once 'vue/vueConnexion.php';
+$messageErreurConnexion = '';
 
-
-if(!isset($_SESSION['identification']) || !$_SESSION['identification']){
-
-	$formulaireConnexion = new Formulaire('post', 'index.php', 'fConnexion', 'fConnexion');
-	
-	$formulaireConnexion->ajouterComposantLigne($formulaireConnexion->creerLabel('Identifiant :'));
-	$formulaireConnexion->ajouterComposantLigne($formulaireConnexion->creerInputTexte('login', 'login', '', 1, 'Entrez votre identifiant', ''));
-	$formulaireConnexion->ajouterComposantTab();
-
-	$formulaireConnexion->ajouterComposantLigne($formulaireConnexion->creerLabel('Mot de Passe :'));
-	$formulaireConnexion->ajouterComposantLigne($formulaireConnexion->creerInputMdp('mdp', 'mdp',  1, 'Entrez votre mot de passe', ''));
-	$formulaireConnexion->ajouterComposantTab();
-
-	$formulaireConnexion->ajouterComposantLigne($formulaireConnexion-> creerInputSubmit('submitConnex', 'submitConnex', 'Valider'));
-	$formulaireConnexion->ajouterComposantTab();
-	
-	$formulaireConnexion->ajouterComposantLigne($formulaireConnexion->creerMessage($messageErreurConnexion));
-	$formulaireConnexion->ajouterComposantTab();
-	
-	$formulaireConnexion->creerFormulaire();
-
-	require_once 'vue/vueConnexion.php' ;
-
+if(Auth::estConnecte()){
+	header('Location: index.php?m2lMP=intervenants');
+	exit;
 }
-else{
-	$_SESSION['identification']=[];
-	$_SESSION['m2lMP']="accueil";
-	header('location: index.php');
+
+if(($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'){
+	$login = trim((string) ($_POST['login'] ?? ''));
+	$motDePasse = (string) ($_POST['mdp'] ?? '');
+
+	if($login === '' || $motDePasse === ''){
+		$messageErreurConnexion = 'Veuillez renseigner votre identifiant et votre mot de passe.';
+	}
+	else{
+		$intervenantDao = new IntervenantDao();
+		$intervenant = $intervenantDao->findByLogin($login);
+
+		if($intervenant instanceof Intervenant
+			&& $intervenant->actif
+			&& password_verify($motDePasse, $intervenant->motDePasse)){
+			Auth::connecter($intervenant);
+			FlashMessage::set('success', 'Connexion reussie.');
+			header('Location: index.php?m2lMP=intervenants');
+			exit;
+		}
+
+		$messageErreurConnexion = 'Identifiant ou mot de passe incorrect.';
+	}
 }
+
+$flash = FlashMessage::consume();
+require_once 'vue/vueConnexion.php';

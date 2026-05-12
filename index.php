@@ -1,5 +1,8 @@
-<?php require_once 'lib/autoLoader.php';
- session_start();?>
+<?php
+ob_start();
+require_once 'lib/autoLoader.php';
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 	<head>
@@ -17,3 +20,4 @@
 
 	</body>
 </html>
+<?php ob_end_flush(); ?>
