@@ -1,15 +1,18 @@
 <?php
+// 1. Securite : l'espace intervenants est reserve aux utilisateurs connectes.
 Auth::exigerConnexion();
 
 $utilisateurConnecte = Auth::utilisateur();
 $estRh = Autorisation::peutGererRh($utilisateurConnecte ?? []);
 
+// 2. DAO utilises par la partie B.
 $fonctionDao = new FonctionDao();
 $structureDao = new StructureRattachementDao();
 $intervenantDao = new IntervenantDao();
 $contratDao = new ContratDao();
 $bulletinDao = new BulletinPaieDao();
 
+// 3. Traitement des formulaires RH.
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!$estRh) {
         FlashMessage::set('error', 'Seul le responsable RH peut modifier les donnees.');
@@ -34,6 +37,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
 $flash = FlashMessage::consume();
 
+// 4. Chargement des donnees selon le role.
 if ($estRh) {
     $fonctions = $fonctionDao->findAll();
     $structures = $structureDao->findAll();
@@ -59,6 +63,7 @@ if ($estRh) {
     }
 }
 
+// 5. Affichage.
 require_once 'vue/vueIntervenants.php';
 
 function traiterActionRh(
@@ -410,19 +415,7 @@ function redirigerVersIntervenants(): void
 
 function messageErreurAmicale(Throwable $exception): string
 {
-    if ($exception instanceof PDOException) {
-        $sqlState = $exception->errorInfo[0] ?? '';
-
-        if (in_array($sqlState, ['23000', '23505'], true)) {
-            return 'Impossible deffectuer cette action car cet element est deja utilise ou existe deja.';
-        }
-
-        if ($sqlState === 'HY000') {
-            return 'Impossible de se connecter a la base de donnees. Verifiez que MySQL est demarre.';
-        }
-
-        return 'Une erreur est survenue lors de l enregistrement. Veuillez reessayer.';
-    }
-
-    return $exception->getMessage();
+    return $exception instanceof PDOException
+        ? 'Action impossible. Verifiez les donnees saisies.'
+        : $exception->getMessage();
 }
